@@ -32,33 +32,49 @@ public class CreateCustomerService implements CreateCustomerUseCase {
      */
     @Override
     public Single<Customer> create(CreateCustomerDto createCustomerDto) {
-        return Single.defer(() -> {
-                    validateDocumentType(createCustomerDto);
-                    return customerRepositoryPort.existsActiveByDocument(
-                            createCustomerDto.documentType(),
-                            createCustomerDto.documentNumber()
-                    );
-                })
-                .flatMap(isDuplicated ->
-                        isDuplicated(createCustomerDto, isDuplicated)
-                                .andThen(Single.defer(() -> {
-                                    Instant now = clock.instant();
+        // MODIFICADO: se extrajeron los lambdas multilinea a metodos privados.
+        // Elimina el conflicto de indentacion con Checkstyle y aplana la cadena reactiva.
+        return Single.defer(() -> existsActiveCustomer(createCustomerDto))
+                .flatMap(isDuplicated -> saveIfNotDuplicated(createCustomerDto, isDuplicated));
+    }
 
-                                    Customer customerSaved = Customer.builder()
-                                            .type(createCustomerDto.type())
-                                            .documentType(createCustomerDto.documentType())
-                                            .documentNumber(createCustomerDto.documentNumber())
-                                            .legalName(createCustomerDto.legalName())
-                                            .email(createCustomerDto.email())
-                                            .phoneNumber(createCustomerDto.phoneNumber())
-                                            .isActive(true)
-                                            .createdAt(now)
-                                            .updatedAt(now)
-                                            .build();
+    /**
+     * Valida el tipo de documento y consulta si ya existe un cliente activo con ese documento.
+     */
+    private Single<Boolean> existsActiveCustomer(CreateCustomerDto createCustomerDto) {
+        validateDocumentType(createCustomerDto);
 
-                                    return customerRepositoryPort.save(customerSaved);
-                                }))
-                );
+        return customerRepositoryPort.existsActiveByDocument(
+                createCustomerDto.documentType(),
+                createCustomerDto.documentNumber()
+        );
+    }
+
+    /**
+     * Persiste el cliente solo si no existe un duplicado activo con el mismo documento.
+     */
+    private Single<Customer> saveIfNotDuplicated(CreateCustomerDto createCustomerDto, boolean isDuplicated) {
+        return validateNotDuplicated(createCustomerDto, isDuplicated)
+                .andThen(Single.defer(() -> customerRepositoryPort.save(buildCustomer(createCustomerDto))));
+    }
+
+    /**
+     * Construye el cliente a persistir, marcando las fechas de creacion y actualizacion.
+     */
+    private Customer buildCustomer(CreateCustomerDto createCustomerDto) {
+        Instant now = clock.instant();
+
+        return Customer.builder()
+                .type(createCustomerDto.type())
+                .documentType(createCustomerDto.documentType())
+                .documentNumber(createCustomerDto.documentNumber())
+                .legalName(createCustomerDto.legalName())
+                .email(createCustomerDto.email())
+                .phoneNumber(createCustomerDto.phoneNumber())
+                .isActive(true)
+                .createdAt(now)
+                .updatedAt(now)
+                .build();
     }
 
     /**
@@ -73,10 +89,12 @@ public class CreateCustomerService implements CreateCustomerUseCase {
     }
 
     /**
-     * Valida si el cliente ya existe mediante su tipo y número de documento.
+     * Valida si el cliente ya existe mediante su tipo y numero de documento.
      * Emite un error si encuentra un cliente activo duplicado; de lo contrario, completa correctamente.
      */
-    private Completable isDuplicated(CreateCustomerDto createCustomerDto, boolean isDuplicated) {
+    // MODIFICADO: renombrado de isDuplicated a validateNotDuplicated.
+    // El prefijo "is" anunciaba un predicado booleano, pero el metodo valida y devuelve Completable.
+    private Completable validateNotDuplicated(CreateCustomerDto createCustomerDto, boolean isDuplicated) {
         if (isDuplicated) {
             log.warn("Customer creation rejected, duplicated document of type {}", createCustomerDto.documentType());
             return Completable.error(

@@ -1,6 +1,10 @@
 package com.proyecto_final.ms_customer.infrastructure.adapter.in.rest.controller;
 
-import com.proyecto_final.ms_customer.application.port.in.use_cases.*;
+import com.proyecto_final.ms_customer.application.port.in.use_cases.CreateCustomerUseCase;
+import com.proyecto_final.ms_customer.application.port.in.use_cases.DeleteCustomerUseCase;
+import com.proyecto_final.ms_customer.application.port.in.use_cases.FindAllCustomersUseCase;
+import com.proyecto_final.ms_customer.application.port.in.use_cases.FindCustomerByIdUseCase;
+import com.proyecto_final.ms_customer.application.port.in.use_cases.UpdateCustomerUseCase;
 import com.proyecto_final.ms_customer.infrastructure.adapter.in.rest.dto.request.CreateCustomerRequestDto;
 import com.proyecto_final.ms_customer.infrastructure.adapter.in.rest.dto.request.UpdateCustomerRequestDto;
 import com.proyecto_final.ms_customer.infrastructure.adapter.in.rest.dto.response.CustomerResponseDto;
