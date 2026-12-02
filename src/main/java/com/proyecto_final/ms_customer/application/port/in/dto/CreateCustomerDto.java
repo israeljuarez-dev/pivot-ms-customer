@@ -2,6 +2,7 @@ package com.proyecto_final.ms_customer.application.port.in.dto;
 
 import com.proyecto_final.ms_customer.domain.model.CustomerTypeEnum;
 import com.proyecto_final.ms_customer.domain.model.DocumentTypeEnum;
+import com.proyecto_final.ms_customer.domain.model.ProfileCodeEnum;
 import lombok.Builder;
 
 /**
@@ -14,6 +15,7 @@ public record CreateCustomerDto(
         String documentNumber,
         String legalName,
         String email,
-        String phoneNumber
+        String phoneNumber,
+        ProfileCodeEnum profileCode
 ) {
 }

@@ -24,7 +24,8 @@ public class CustomerRestMapper {
                 request.documentNumber(),
                 request.legalName(),
                 request.email(),
-                request.phoneNumber());
+                request.phoneNumber(),
+                request.profileCode());
     }
 
     /**
@@ -50,6 +51,7 @@ public class CustomerRestMapper {
                 customer.getLegalName(),
                 customer.getEmail(),
                 customer.getPhoneNumber(),
+                customer.getProfileCode(),
                 customer.getCreatedAt(),
                 customer.getUpdatedAt());
     }

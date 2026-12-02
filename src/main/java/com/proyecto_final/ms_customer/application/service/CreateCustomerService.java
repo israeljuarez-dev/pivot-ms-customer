@@ -6,6 +6,7 @@ import com.proyecto_final.ms_customer.application.port.out.CustomerRepositoryPor
 import com.proyecto_final.ms_customer.domain.exception.DuplicateCustomerException;
 import com.proyecto_final.ms_customer.domain.exception.InvalidDocumentTypeException;
 import com.proyecto_final.ms_customer.domain.model.Customer;
+import com.proyecto_final.ms_customer.domain.model.ProfileCodeEnum;
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Single;
 import lombok.RequiredArgsConstructor;
@@ -71,6 +72,9 @@ public class CreateCustomerService implements CreateCustomerUseCase {
                 .legalName(createCustomerDto.legalName())
                 .email(createCustomerDto.email())
                 .phoneNumber(createCustomerDto.phoneNumber())
+                .profileCode(createCustomerDto.profileCode() != null
+                        ? createCustomerDto.profileCode()
+                        : ProfileCodeEnum.STANDARD)
                 .isActive(true)
                 .createdAt(now)
                 .updatedAt(now)

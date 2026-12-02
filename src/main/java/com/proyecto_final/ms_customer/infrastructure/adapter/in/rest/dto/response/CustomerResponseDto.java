@@ -2,6 +2,7 @@ package com.proyecto_final.ms_customer.infrastructure.adapter.in.rest.dto.respon
 
 import com.proyecto_final.ms_customer.domain.model.CustomerTypeEnum;
 import com.proyecto_final.ms_customer.domain.model.DocumentTypeEnum;
+import com.proyecto_final.ms_customer.domain.model.ProfileCodeEnum;
 import lombok.Builder;
 
 import java.time.Instant;
@@ -15,6 +16,7 @@ public record CustomerResponseDto(
         String legalName,
         String email,
         String phoneNumber,
+        ProfileCodeEnum profileCode,
         Instant createdAt,
         Instant updatedAt
 ) {

@@ -28,6 +28,9 @@ paths:
     post:
       tags: [Customers]
       summary: Create a customer
+      description: |
+        profileCode is optional; if it is not sent, the customer is created as STANDARD.
+        VIP and PYME profiles enable special conditions when the customer opens an account in ms-account.
       operationId: create
       requestBody:
         required: true
@@ -139,6 +142,10 @@ components:
     DocumentTypeEnum:
       type: string
       enum: [DNI, CEX, PASSPORT, RUC]
+    ProfileCodeEnum:
+      type: string
+      enum: [STANDARD, VIP, PYME]
+      description: Commercial profile of the customer. STANDARD is the default.
 
     CreateCustomerRequestDto:
       type: object
@@ -166,6 +173,9 @@ components:
           type: string
           pattern: '^\+?[0-9]{9,15}$'
           example: '987654321'
+        profileCode:
+          $ref: '#/components/schemas/ProfileCodeEnum'
+          description: Optional; defaults to STANDARD when not sent
 
     UpdateCustomerRequestDto:
       type: object
@@ -199,6 +209,8 @@ components:
           type: string
         phoneNumber:
           type: string
+        profileCode:
+          $ref: '#/components/schemas/ProfileCodeEnum'
         createdAt:
           type: string
           format: date-time

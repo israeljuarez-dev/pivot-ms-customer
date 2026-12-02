@@ -4,6 +4,7 @@ import java.time.Instant;
 
 import com.proyecto_final.ms_customer.domain.model.CustomerTypeEnum;
 import com.proyecto_final.ms_customer.domain.model.DocumentTypeEnum;
+import com.proyecto_final.ms_customer.domain.model.ProfileCodeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
@@ -43,6 +44,8 @@ public class CustomerEntity {
     private String legalName;
     private String email;
     private String phoneNumber;
+
+    private ProfileCodeEnum profileCode;
 
     private Boolean isActive;
 

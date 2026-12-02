@@ -31,6 +31,8 @@ public class Customer {
     private final String email;
     private final String phoneNumber;
 
+    private final ProfileCodeEnum profileCode;
+
     // Soft delete: un cliente eliminado se conserva con isActive = false
     private final boolean isActive;
 

@@ -2,6 +2,7 @@ package com.proyecto_final.ms_customer.infrastructure.adapter.in.rest.dto.reques
 
 import com.proyecto_final.ms_customer.domain.model.CustomerTypeEnum;
 import com.proyecto_final.ms_customer.domain.model.DocumentTypeEnum;
+import com.proyecto_final.ms_customer.domain.model.ProfileCodeEnum;
 import com.proyecto_final.ms_customer.infrastructure.adapter.in.rest.validation.CustomerValidationConstants;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -49,5 +50,6 @@ public record CreateCustomerRequestDto(
                 regexp = CustomerValidationConstants.PHONE_NUMBER_REGEX,
                 message = "phoneNumber must have 9 to 15 digits"
         )
-        String phoneNumber) {
+        String phoneNumber,
+        ProfileCodeEnum profileCode) {
 }
